@@ -85,6 +85,7 @@ html {
   background-color: var(--cream-canvas);
   color: var(--ink-dark);
   font-size: 16px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -97,7 +98,7 @@ body {
   line-height: 1.65;
   background-color: var(--cream-canvas);
   color: var(--ink-dark);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -244,6 +245,7 @@ footer {
 .badge-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
   font-family: var(--font-montserrat);
   font-size: 0.66rem;
@@ -253,6 +255,8 @@ footer {
   padding: 0.42rem 1rem;
   border-radius: var(--radius-pill);
   white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.35;
 }
 
 .badge-cream {
@@ -324,6 +328,9 @@ footer {
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.3;
   transition: background-color 100ms ease-out,
               color 100ms ease-out,
               border-color 100ms ease-out,
@@ -2118,6 +2125,42 @@ footer {
    Responsive Design (Arbora Mobile Touch Carousels)
    ========================================================================== */
 
+/* Critical: prevent CSS grid/flex children from overflowing parent containers */
+.hero-grid > *,
+.hero-copy,
+.hero-crest-card,
+.hero-metrics-bar > *,
+.ceo-spotlight-card > *,
+.ceo-philosophy-grid > *,
+.contact-shell > *,
+.form-row > *,
+.resume-grid > *,
+.matcher-banner > *,
+.footer-top > *,
+.editorial-card,
+.philosophy-box,
+.contact-detail-box,
+.resume-card,
+.venture-card,
+.division-card,
+.network-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pb-val,
+.contact-detail-box a,
+.contact-detail-box .val,
+.footer-col a,
+.footer-col span,
+.info-line,
+.hero-title,
+.page-hero-title,
+.section-title {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 @media (max-width: 1024px) {
   .site-nav,
   .header-cta-desktop {
@@ -2131,7 +2174,7 @@ footer {
   .hero-grid,
   .ceo-spotlight-card,
   .contact-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-metrics-bar {
@@ -2153,19 +2196,273 @@ footer {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --header-h: 68px;
+    --gutter: 1rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-crest {
+    width: 42px;
+    height: 32px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-word {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-sub {
+    font-size: 0.48rem;
+    letter-spacing: 0.16em;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .section {
+    padding-block: 3.25rem;
+    overflow-x: clip;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-h) + 0.9rem);
+    padding-bottom: 2.25rem;
+    overflow-x: clip;
+  }
+
+  .page-hero {
+    padding-top: calc(var(--header-h) + 1.25rem);
+    padding-bottom: 2rem;
+    overflow-x: clip;
+  }
+
+  .hero-frame,
+  .page-hero-card,
+  .ceo-spotlight-card,
+  .contact-shell,
+  .manifesto-quote-card,
+  .modal-card {
+    border-radius: 22px;
+    padding: 1.25rem 1.05rem;
+  }
+
+  .hero-topbar {
+    gap: 0.65rem;
+    padding-bottom: 0.95rem;
+    margin-bottom: 1.35rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-origin {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .hero-grid {
+    gap: 1.5rem;
+  }
+
+  .hero-copy {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .badge-pill {
+    white-space: normal;
+    text-align: center;
+    font-size: 0.58rem;
+    letter-spacing: 0.11em;
+    padding: 0.38rem 0.82rem;
+  }
+
+  .hero-kicker {
+    text-align: left;
+    margin-bottom: 0.95rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 11vw, 3.1rem);
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+  }
+
+  .hero-lead {
+    margin-top: 0.95rem;
+    font-size: 0.93rem;
+    line-height: 1.62;
+  }
+
+  .hero-taglines {
+    margin: 1.15rem 0 1.35rem;
+    gap: 0.42rem;
+  }
+
+  .sector-chip {
+    font-size: 0.56rem;
+    padding: 0.32rem 0.68rem;
+    letter-spacing: 0.09em;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .hero-cta-row .btn,
+  .matcher-banner .btn,
+  .contact-shell .btn,
+  .ceo-content .btn {
+    width: 100%;
+    white-space: normal;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-crest-card {
+    width: 100%;
+    border-radius: 20px;
+    padding: 1rem 0.9rem 0.95rem;
+  }
+
+  .hero-crest-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-crest-footer {
+    margin-top: 0.85rem;
+    padding-top: 0.8rem;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .hero-metrics-bar {
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+    gap: 1rem 0.85rem;
+  }
+
+  .metric-num {
+    font-size: 1.6rem;
+  }
+
+  .metric-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+  }
+
+  .section-head-center {
+    margin-bottom: 1.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 8.8vw, 2.55rem);
+    margin: 0.7rem 0 0.6rem;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2.15rem, 9.5vw, 2.95rem);
+  }
+
+  .section-subtitle,
+  .page-hero-sub {
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
   .resume-grid,
   .ceo-philosophy-grid,
   .form-row,
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resume-card,
+  .editorial-card {
+    padding: 1.3rem 1.1rem;
+    border-radius: 20px;
   }
 
   .matcher-banner {
     flex-direction: column;
     align-items: flex-start;
+    padding: 1.4rem 1.15rem;
+    border-radius: 22px;
+    gap: 1.1rem;
   }
 
-  .matcher-banner .btn {
+  .manifesto-quote-card blockquote {
+    font-size: 1.08rem;
+    line-height: 1.48;
+  }
+
+  .carousel-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .carousel-arrows {
+    align-self: flex-end;
+  }
+
+  .filter-bar {
+    gap: 0.42rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .filter-tab {
+    font-size: 0.58rem;
+    padding: 0.48rem 0.86rem;
+    letter-spacing: 0.09em;
+  }
+
+  .ceo-spotlight-card {
+    gap: 1.35rem;
+  }
+
+  .ceo-portrait-wrap {
+    border-radius: 18px;
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .ceo-content h3 {
+    font-size: 1.9rem;
+  }
+
+  .ceo-content > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-shell {
+    gap: 1.65rem;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    padding: 0.78rem 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  .form-actions .btn {
     width: 100%;
   }
 
@@ -2181,7 +2478,7 @@ footer {
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
-    gap: 1rem;
+    gap: 0.85rem;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     padding-bottom: 0.65rem;
@@ -2204,8 +2501,33 @@ footer {
   .ventures-grid > *,
   .network-grid > * {
     flex: 0 0 82vw !important;
-    max-width: 330px;
+    max-width: 318px;
     scroll-snap-align: center;
+  }
+
+  .division-card,
+  .network-card {
+    padding: 1.4rem 1.2rem;
+    border-radius: 22px;
+    min-height: auto;
+  }
+
+  .venture-visual {
+    height: 148px;
+    padding: 1.1rem;
+  }
+
+  .venture-monogram {
+    font-size: 1.65rem;
+  }
+
+  .venture-body {
+    padding: 1.2rem;
+  }
+
+  .footer-top {
+    gap: 1.6rem;
+    padding-bottom: 1.75rem;
   }
 
   .footer-meta-strip {
@@ -2213,7 +2535,7 @@ footer {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
-    gap: 0.85rem;
+    gap: 0.8rem;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
     padding-bottom: 0.55rem;
@@ -2227,7 +2549,7 @@ footer {
 
   .footer-meta-strip .meta-cell {
     flex: 0 0 78vw;
-    max-width: 280px;
+    max-width: 270px;
     scroll-snap-align: center;
   }
 
@@ -2236,12 +2558,29 @@ footer {
     margin-bottom: 1.25rem;
   }
 
-  .hero-cta-row {
-    width: 100%;
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-word {
+    font-size: 0.72rem;
+    letter-spacing: 0.11em;
   }
 
-  .hero-cta-row .btn {
-    width: 100%;
+  .hero-crest-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .badge-pill {
+    font-size: 0.54rem;
+    letter-spacing: 0.09em;
+    padding: 0.34rem 0.72rem;
   }
 }
 
