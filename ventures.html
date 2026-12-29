@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ventures &amp; Working Projects | A.S.K Group of Industries</title>
+  <meta
+    name="description"
+    content="Explore A.S.K Group's sub-brands, active storefronts, technology partnerships, and developing business projects across six core industry sectors."
+  />
+  <meta name="theme-color" content="#FAF7F0" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="A.S.K Group Home">
+        <span class="brand-crest">
+          <img src="assets/ask-logo.jpeg" alt="A.S.K Group Logo" />
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-word">A.S.K Group</span>
+          <span class="brand-sub">Of Industries</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="ventures.html" class="is-active">Ventures</a>
+        <a href="leadership.html">Leadership</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="btn btn-dark btn-sm header-cta-desktop">
+          <span>Partner With Us</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="Mobile Navigation">
+        <a href="index.html"><span>Overview</span><span>&rarr;</span></a>
+        <a href="index.html#industries"><span>Industry Divisions</span><span>&rarr;</span></a>
+        <a href="ventures.html" class="is-active"><span>Ventures &amp; Projects</span><span>&rarr;</span></a>
+        <a href="leadership.html"><span>CEO &amp; Founder Profile</span><span>&rarr;</span></a>
+        <a href="contact.html"><span>Contact &amp; Enquiries</span><span>&rarr;</span></a>
+      </nav>
+      <a href="contact.html" class="btn btn-dark drawer-cta"><span>Partner With Us</span></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-card reveal">
+          <span class="badge-pill badge-gold-light">Sub-Brands &amp; Active Projects</span>
+          <h1 class="page-hero-title">Ventures &amp; <span>Portfolio</span></h1>
+          <p class="page-hero-sub">
+            A structured overview of A.S.K Group&rsquo;s sub-brands, active online storefronts, technology leadership roles, and developing initiatives. Sections marked <strong>Work Under Progress</strong> are reserved for upcoming milestones and launches.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Ventures Portfolio -->
+    <section class="section section-warm">
+      <div class="container">
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter ventures by sector">
+          <button type="button" class="filter-tab is-active" data-filter="all">All Ventures</button>
+          <button type="button" class="filter-tab" data-filter="dairy">Dairy &amp; Food</button>
+          <button type="button" class="filter-tab" data-filter="fragrance">Fragrance</button>
+          <button type="button" class="filter-tab" data-filter="tech">Technology &amp; IP</button>
+          <button type="button" class="filter-tab" data-filter="lifestyle">Lifestyle</button>
+          <button type="button" class="filter-tab" data-filter="pipeline">Trading &amp; Real Estate</button>
+        </div>
+
+        <div class="ventures-grid mobile-snap-track" id="venturesGrid" data-dots="venturesPageDots">
+          <!-- A.S.K Dairies -->
+          <article class="venture-card" id="ask-dairies" data-category="dairy">
+            <div class="venture-visual visual-cream">
+              <div class="venture-visual-top">
+                <span class="badge-pill badge-obsidian">Sector 01</span>
+                <span class="badge-pill badge-status-wip">Work Under Progress</span>
+              </div>
+              <div>
+                <div class="venture-monogram">A.S.K DAIRIES</div>
+                <div class="venture-visual-domain">Thrissur, Kerala, India</div>
+              </div>
+            </div>
+            <div class="venture-body">
+              <div>
+                <span class="venture-role">Dairy &amp; Food Industry Division</span>
+                <h3>A.S.K Dairies</h3>
+                <p>Focused on ghee production, fresh and packaged dairy products, food processing capabilities, and structured distribution across regional markets.</p>
+              </div>
+              <div class="info-box">
+                <span class="info-line"><strong>Core Focus:</strong> Ghee, Dairy Products &amp; Food Processing</span>
+                <span class="info-line"><strong>Stage:</strong> Work Under Progress &bull; Expansion Updates Coming</span>
+                <span class="info-line"><strong>Origin:</strong> Thrissur, Kerala</span>
+              </div>
+              <div class="venture-foot">
+                <a href="contact.html" class="link-arrow">Enquire About Distribution &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- A.S.K Perfumes -->
+          <article class="venture-card" id="ask-perfumes" data-category="fragrance">
+            <div class="venture-visual">
+              <div class="venture-visual-top">
+                <span class="badge-pill badge-gold-dark">Sector 02</span>
+                <span class="badge-pill" style="background:#E7CF8E;color:#0B0B0D;">Active</span>
+              </div>
+              <div>
+                <div class="venture-monogram">A.S.K PERFUMES</div>
+                <div class="venture-visual-domain">askperfums.store</div>
+              </div>
+            </div>
+            <div class="venture-body">
+              <div>
+                <span class="venture-role">Perfumes &amp; Fragrances Division</span>
+                <h3>A.S.K Perfumes</h3>
+                <p>Dedicated perfume branding, fragrance product development, manufacturing partnerships, and direct-to-consumer digital retail via askperfums.store.</p>
+              </div>
+              <div class="info-box">
+                <span class="info-line"><strong>Storefront:</strong> askperfums.store</span>
+                <span class="info-line"><strong>Stage:</strong> Active &bull; Ongoing Product Releases</span>
+                <span class="info-line"><strong>Opportunities:</strong> Retail, Gifting &amp; Partnerships</span>
+              </div>
+              <div class="venture-foot">
+                <a href="https://askperfums.store" target="_blank" rel="noopener noreferrer" class="link-arrow">Visit askperfums.store &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Astric Global -->
+          <article class="venture-card" id="astric-global" data-category="tech">
+            <div class="venture-visual visual-silver">
+              <div class="venture-visual-top">
+                <span class="badge-pill badge-silver-dark">Sector 03</span>
+                <span class="badge-pill badge-gold-dark">Partner Role</span>
+              </div>
+              <div>
+                <div class="venture-monogram">ASTRIC GLOBAL</div>
+                <div class="venture-visual-domain">astricglobal.com</div>
+              </div>
+            </div>
+            <div class="venture-body">
+              <div>
+                <span class="venture-role">Technology &amp; Digital Partner</span>
+                <h3>Astric Global</h3>
+                <p>Custom software solutions, enterprise ERP platforms, web &amp; mobile app development, IT hardware, and digital marketing. A.S.K founder Athul Krishna AM serves as Marketing Manager.</p>
+              </div>
+              <div class="info-box">
+                <span class="info-line"><strong>Website:</strong> astricglobal.com</span>
+                <span class="info-line"><strong>Role:</strong> Marketing Manager &bull; Athul Krishna AM</span>
+                <span class="info-line"><strong>Capabilities:</strong> Software, Branding &amp; Growth</span>
+              </div>
+              <div class="venture-foot">
+                <a href="https://astricglobal.com/" target="_blank" rel="noopener noreferrer" class="link-arrow">Visit astricglobal.com &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Varada Store -->
+          <article class="venture-card" id="varada-store" data-category="lifestyle">
+            <div class="venture-visual visual-cream">
+              <div class="venture-visual-top">
+                <span class="badge-pill badge-obsidian">Sector 05</span>
+                <span class="badge-pill badge-status-active">Active</span>
+              </div>
+              <div>
+                <div class="venture-monogram">VARADA STORE</div>
+                <div class="venture-visual-domain">varada.store</div>
+              </div>
+            </div>
+            <div class="venture-body">
+              <div>
+                <span class="venture-role">Lifestyle &amp; Consumer Products</span>
+                <h3>Varada Store</h3>
+                <p>Apparel, clothing, and consumer lifestyle e-commerce storefront representing A.S.K&rsquo;s connected retail presence and quality-first consumer ethos.</p>
+              </div>
+              <div class="info-box">
+                <span class="info-line"><strong>Storefront:</strong> varada.store</span>
+                <span class="info-line"><strong>Stage:</strong> Active Storefront &amp; Retail</span>
+                <span class="info-line"><strong>Category:</strong> Clothing &amp; Lifestyle Products</span>
+              </div>
+              <div class="venture-foot">
+                <a href="https://www.varada.store/" target="_blank" rel="noopener noreferrer" class="link-arrow">Visit varada.store &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- IkoNoSekai -->
+          <article class="venture-card" id="ikonosekai" data-category="tech">
+            <div class="venture-visual">
+              <div class="venture-visual-top">
+                <span class="badge-pill badge-gold-dark">Original IP</span>
+                <span class="badge-pill badge-silver-dark">Phase 01 WIP</span>
+              </div>
+              <div>
+                <div class="venture-monogram">IKONOSEKAI</div>
+                <div class="venture-visual-domain">Bengaluru, India</div>
+              </div>
+            </div>
+            <div class="venture-body">
+              <div>
+                <span class="venture-role">Independent Creative Venture</span>
+                <h3>IkoNoSekai</h3>
+                <p>Creative venture focused on original intellectual property development from the ground up — styled in its signature pitch-black counterpart aesthetic to A.S.K Group.</p>
+              </div>
+              <div class="info-box">
+                <span class="info-line"><strong>Focus:</strong> Original IP Development</span>
+                <span class="info-line"><strong>Stage:</strong> Project Phase 01 &bull; In Progress</span>
+                <span class="info-line"><strong>Location:</strong> Bengaluru, India</span>
+              </div>
+              <div class="venture-foot">
+                <a href="contact.html" class="link-arrow">Request Brief &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Trading & Real Estate Pipeline -->
+          <article class="venture-card" id="pipeline" data-category="pipeline">
+            <div class="venture-visual visual-silver">
+              <div class="venture-visual-top">
+                <span class="badge-pill badge-silver-dark">Sectors 04 &amp; 06</span>
+                <span class="badge-pill badge-gold-dark">Work Under Progress</span>
+              </div>
+              <div>
+                <div class="venture-monogram">TRADING &amp; REALTY</div>
+                <div class="venture-visual-domain">Domestic &amp; Global Horizon</div>
+              </div>
+            </div>
+            <div class="venture-body">
+              <div>
+                <span class="venture-role">Emerging Business Opportunities</span>
+                <h3>Trading &amp; Property Development</h3>
+                <p>Developing pipeline covering domestic product distribution, import/export trade exploration, and strategic real estate &amp; property development collaborations.</p>
+              </div>
+              <div class="info-box">
+                <span class="info-line"><strong>Trading:</strong> Distribution &amp; Import/Export</span>
+                <span class="info-line"><strong>Real Estate:</strong> Property Development Interests</span>
+                <span class="info-line"><strong>Stage:</strong> Work Under Progress &bull; Details Soon</span>
+              </div>
+              <div class="venture-foot">
+                <a href="contact.html" class="link-arrow">Discuss Opportunities &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="carousel-dots" id="venturesPageDots" aria-label="Ventures slide indicator" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Working Projects Status Matrix (Obsidian Band) -->
+    <section class="section section-obsidian">
+      <div class="container">
+        <div class="section-head-center reveal">
+          <span class="badge-pill badge-gold-dark">Development Slate</span>
+          <h2 class="section-title" style="color:#FAF7F0;">Active &amp; Upcoming Roadmap</h2>
+          <p class="section-subtitle">
+            Dedicated slots ready for detailed case studies, product launches, and project updates as A.S.K Group continues building across industries.
+          </p>
+        </div>
+
+        <div class="network-grid mobile-snap-track" id="roadmapTrack" data-dots="roadmapDots">
+          <article class="network-card reveal" data-delay="1">
+            <div>
+              <span class="net-tag">Active Operations</span>
+              <h3>Digital Storefronts &amp; Brand Growth</h3>
+              <p>Ongoing marketing, branding, and sales expansion across askperfums.store, varada.store, and digital initiatives connected with Astric Global.</p>
+            </div>
+            <span class="badge-pill badge-gold-dark" style="align-self:flex-start;">Live &amp; Growing</span>
+          </article>
+
+          <article class="network-card reveal" data-delay="2">
+            <div>
+              <span class="net-tag">Work Under Progress</span>
+              <h3>A.S.K Dairies Scaling &amp; Product Line</h3>
+              <p>Reserved section for ghee production batches, packaging milestones, retail partnerships, and distribution rollout updates.</p>
+            </div>
+            <span class="badge-pill badge-silver-dark" style="align-self:flex-start;">Updates Coming</span>
+          </article>
+
+          <article class="network-card reveal" data-delay="3">
+            <div>
+              <span class="net-tag">Work Under Progress</span>
+              <h3>Trade, Real Estate &amp; New Ventures</h3>
+              <p>Reserved space for upcoming import/export lines, property development collaborations, and Phase 01 unveilings across the ecosystem.</p>
+            </div>
+            <span class="badge-pill badge-silver-dark" style="align-self:flex-start;">In Pipeline</span>
+          </article>
+        </div>
+
+        <div class="carousel-dots" id="roadmapDots" aria-label="Roadmap slide indicator" style="display:none;"></div>
+
+        <div style="text-align:center; margin-top:2.75rem;" class="reveal">
+          <a href="contact.html" class="btn btn-gold">
+            <span>Propose a Partnership</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo-wrap">
+            <img src="assets/ask-logo.jpeg" alt="A.S.K Group" />
+          </div>
+          <p class="footer-desc">
+            A.S.K Group is a diversified business group building trusted ventures across dairy, food, fragrances, technology, trade, lifestyle, and property development.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Group Pages</h4>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="ventures.html">Ventures &amp; Projects</a></li>
+            <li><a href="leadership.html">CEO &amp; Founder Profile</a></li>
+            <li><a href="contact.html">Contact &amp; Enquiries</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Brands &amp; Links</h4>
+          <ul>
+            <li><a href="https://askperfums.store" target="_blank" rel="noopener noreferrer">askperfums.store</a></li>
+            <li><a href="https://astricglobal.com/" target="_blank" rel="noopener noreferrer">astricglobal.com</a></li>
+            <li><a href="https://www.varada.store/" target="_blank" rel="noopener noreferrer">varada.store</a></li>
+            <li><a href="ventures.html#ask-dairies">A.S.K Dairies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul>
+            <li><span>Thrissur, Kerala, India</span></li>
+            <li><a href="tel:+919743080020">+91 97430 80020</a></li>
+            <li><a href="mailto:athulkris98am@gmail.com">athulkris98am@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-year">2026</span> A.S.K Group of Industries. All rights reserved.</span>
+        <span>One Vision. Multiple Ventures. Infinite Possibilities.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

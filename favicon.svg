@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A.S.K Group">
+  <rect width="64" height="64" rx="14" fill="#0A0A0C"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="url(#g)" stroke-width="1.5"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7CF8E"/>
+      <stop offset="50%" stop-color="#D4D8DF"/>
+      <stop offset="100%" stop-color="#B8913E"/>
+    </linearGradient>
+  </defs>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="600" letter-spacing="1" fill="url(#g)">ASK</text>
+</svg>

@@ -1,0 +1,2257 @@
+/* ==========================================================================
+   A.S.K GROUP OF INDUSTRIES — Creamy White, Obsidian Black, Silver & Gold
+   Visual counterpart (opposite theme) to IkoNoSekai
+   Typography, Containers, Pills & Carousels inspired by Arbora Retreats
+   ========================================================================== */
+
+:root {
+  /* Core Creamy White Surfaces */
+  --cream-canvas: #FAF7F0;
+  --cream-warm: #F4EFE3;
+  --cream-linen: #EDE6D7;
+  --pure-white: #FFFFFF;
+
+  /* Deep Obsidian Black Contrast Surfaces */
+  --obsidian: #0B0B0D;
+  --obsidian-card: #131316;
+  --obsidian-soft: #1C1C20;
+  --pitch-black: #000000;
+
+  /* Brushed Silver Accents */
+  --silver-bright: #E4E7EC;
+  --silver-light: #CDD2DA;
+  --silver-mid: #9AA1AC;
+  --silver-muted: #6C727D;
+  --silver-border: rgba(154, 161, 172, 0.34);
+  --silver-border-strong: rgba(11, 11, 13, 0.14);
+
+  /* Antique / Metallic Gold Accents */
+  --gold-bright: #E7CF8E;
+  --gold-light: #D4B46A;
+  --gold-primary: #B8913E;
+  --gold-deep: #8C6920;
+  --gold-soft: rgba(184, 145, 62, 0.11);
+  --gold-border: rgba(184, 145, 62, 0.36);
+
+  /* Typography Ink — On Creamy White */
+  --ink-dark: #0D0D0F;
+  --ink-body: #32312E;
+  --ink-muted: #63605A;
+
+  /* Typography Ink — On Obsidian Black */
+  --ink-light: #FAF7F0;
+  --ink-light-body: #CFCBC1;
+  --ink-light-muted: #98958E;
+
+  /* Typography — Exact Arbora Stack */
+  --font-heading: "Anton", "Bebas Neue", Impact, sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-sans: "Inter", Arial, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-card: 26px;
+  --radius-plate: 32px;
+  --radius-pill: 9999px;
+
+  --container-max: 1260px;
+  --gutter: clamp(1.15rem, 3.8vw, 3rem);
+  --header-h: 78px;
+
+  /* Shadows */
+  --shadow-cream-sm: 0 8px 24px rgba(15, 14, 12, 0.05);
+  --shadow-cream-md: 0 18px 44px rgba(15, 14, 12, 0.08);
+  --shadow-cream-lg: 0 28px 70px rgba(15, 14, 12, 0.12);
+  --shadow-dark-lg: 0 32px 80px rgba(0, 0, 0, 0.42);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream-canvas);
+  color: var(--ink-dark);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  background-color: var(--cream-canvas);
+  color: var(--ink-dark);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(184, 145, 62, 0.28);
+  color: var(--ink-dark);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat);
+}
+
+/* ==========================================================================
+   Subtle Film Grain & Top Scroll Progress Bar
+   ========================================================================== */
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--silver-mid), var(--gold-primary), var(--gold-bright));
+  z-index: 100;
+  transition: width 120ms ease-out;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Metallic Silver & Gold Accent Dividers / Text
+   ========================================================================== */
+
+.gold-rule {
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), var(--gold-bright), transparent);
+}
+
+.gold-rule-left {
+  width: 68px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-primary), var(--silver-light), transparent);
+}
+
+.silver-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--silver-light), transparent);
+}
+
+.text-gold {
+  color: var(--gold-deep);
+}
+
+.text-gold-bright {
+  color: var(--gold-bright);
+}
+
+.text-silver {
+  color: var(--silver-mid);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(110deg, #8C6920 0%, #B8913E 45%, #D4B46A 75%, #8C6920 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Arbora-Style Pill Badges
+   ========================================================================== */
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.badge-cream {
+  background: var(--pure-white);
+  color: var(--ink-dark);
+  border: 1px solid var(--silver-light);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.badge-gold-light {
+  background: rgba(184, 145, 62, 0.1);
+  color: var(--gold-deep);
+  border: 1px solid rgba(184, 145, 62, 0.36);
+}
+
+.badge-gold-dark {
+  background: rgba(231, 207, 142, 0.12);
+  color: var(--gold-bright);
+  border: 1px solid rgba(231, 207, 142, 0.36);
+}
+
+.badge-silver-dark {
+  background: rgba(228, 231, 236, 0.08);
+  color: var(--silver-bright);
+  border: 1px solid rgba(205, 210, 218, 0.28);
+}
+
+.badge-obsidian {
+  background: var(--obsidian);
+  color: var(--gold-bright);
+  border: 1px solid rgba(212, 180, 106, 0.55);
+}
+
+.badge-status-active {
+  background: rgba(18, 92, 60, 0.1);
+  color: #155337;
+  border: 1px solid rgba(21, 83, 55, 0.26);
+}
+
+.badge-status-wip {
+  background: rgba(184, 145, 62, 0.12);
+  color: var(--gold-deep);
+  border: 1px solid rgba(184, 145, 62, 0.35);
+}
+
+.badge-status-partner {
+  background: rgba(108, 114, 125, 0.12);
+  color: #363940;
+  border: 1px solid rgba(108, 114, 125, 0.3);
+}
+
+/* ==========================================================================
+   Arbora Signature Tactile Buttons (100ms ease-out + scale 0.96)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.92rem 1.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 100ms ease-out,
+              color 100ms ease-out,
+              border-color 100ms ease-out,
+              transform 100ms ease-out;
+}
+
+.btn:hover,
+.btn:focus-visible,
+.btn:active,
+.btn.touch-active {
+  transform: scale(0.96);
+  outline: none;
+}
+
+/* Dark obsidian button (primary on cream) */
+.btn-dark {
+  background: var(--obsidian);
+  color: var(--cream-canvas);
+  border-color: var(--obsidian);
+}
+
+.btn-dark:hover,
+.btn-dark:focus-visible,
+.btn-dark.touch-active {
+  background: var(--pure-white);
+  color: var(--obsidian);
+  border-color: var(--gold-primary);
+}
+
+/* Gold button (accent CTA on obsidian or cream) */
+.btn-gold {
+  background: var(--gold-bright);
+  color: var(--obsidian);
+  border-color: var(--gold-bright);
+}
+
+.btn-gold:hover,
+.btn-gold:focus-visible,
+.btn-gold.touch-active {
+  background: var(--pure-white);
+  color: var(--obsidian);
+  border-color: var(--silver-light);
+}
+
+/* Outline button on cream */
+.btn-outline-dark {
+  background: transparent;
+  color: var(--ink-dark);
+  border-color: rgba(13, 13, 15, 0.22);
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus-visible,
+.btn-outline-dark.touch-active {
+  background: var(--obsidian);
+  color: var(--cream-canvas);
+  border-color: var(--obsidian);
+}
+
+/* Outline button on obsidian */
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream-canvas);
+  border-color: rgba(205, 210, 218, 0.3);
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus-visible,
+.btn-outline-light.touch-active {
+  background: var(--pure-white);
+  color: var(--obsidian);
+  border-color: var(--pure-white);
+}
+
+.btn-sm {
+  padding: 0.62rem 1.25rem;
+  font-size: 0.64rem;
+}
+
+.btn svg {
+  transition: transform 180ms var(--ease-editorial);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Site Header (Creamy White Frosted — Exact Opposite of IkoNoSekai)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 60;
+  background: rgba(250, 247, 240, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(154, 161, 172, 0.26);
+  transition: background-color 0.3s var(--ease-editorial),
+              border-color 0.3s var(--ease-editorial),
+              box-shadow 0.3s var(--ease-editorial);
+}
+
+.site-header.scrolled {
+  background: rgba(250, 247, 240, 0.97);
+  border-bottom-color: rgba(184, 145, 62, 0.28);
+  box-shadow: 0 6px 28px rgba(15, 14, 12, 0.06);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  flex-shrink: 0;
+}
+
+.brand-crest {
+  width: 48px;
+  height: 36px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--pitch-black);
+  border: 1px solid rgba(184, 145, 62, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.brand-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-word {
+  font-family: var(--font-montserrat);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--ink-dark);
+  text-transform: uppercase;
+}
+
+.brand-sub {
+  font-family: var(--font-montserrat);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  margin-top: 0.28rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.85rem;
+}
+
+.site-nav a {
+  position: relative;
+  font-family: var(--font-montserrat);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-block: 0.28rem;
+  transition: color 0.25s ease;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-primary), var(--silver-mid));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--ink-dark);
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--silver-light);
+  background: var(--pure-white);
+  color: var(--ink-dark);
+  cursor: pointer;
+  transition: transform 100ms ease-out, background-color 150ms ease;
+}
+
+.menu-toggle:active {
+  transform: scale(0.94);
+}
+
+.mobile-drawer {
+  display: none;
+  background: var(--cream-canvas);
+  border-top: 1px solid var(--silver-border);
+  border-bottom: 1px solid var(--gold-border);
+  padding: 1.35rem var(--gutter) 1.75rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-drawer nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(154, 161, 172, 0.22);
+  font-family: var(--font-montserrat);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+.mobile-drawer nav a.is-active {
+  color: var(--gold-deep);
+}
+
+.mobile-drawer .drawer-cta {
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Section Rhythm & Shared Headers (Arbora style)
+   ========================================================================== */
+
+.section {
+  position: relative;
+  padding-block: clamp(4.2rem, 8vw, 6.5rem);
+}
+
+.section-cream {
+  background-color: var(--cream-canvas);
+  color: var(--ink-dark);
+}
+
+.section-warm {
+  background-color: var(--cream-warm);
+  color: var(--ink-dark);
+  border-top: 1px solid rgba(154, 161, 172, 0.22);
+}
+
+.section-linen {
+  background-color: var(--cream-linen);
+  color: var(--ink-dark);
+  border-top: 1px solid rgba(154, 161, 172, 0.26);
+}
+
+.section-obsidian {
+  background-color: var(--obsidian);
+  color: var(--ink-light);
+  border-top: 1px solid rgba(231, 207, 142, 0.14);
+}
+
+.section-head-center {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.section-title {
+  margin: 0.9rem 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.section-subtitle {
+  margin: 0 auto;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  max-width: 640px;
+}
+
+.section-cream .section-subtitle,
+.section-warm .section-subtitle,
+.section-linen .section-subtitle {
+  color: var(--ink-muted);
+}
+
+.section-obsidian .section-subtitle {
+  color: var(--ink-light-muted);
+}
+
+.section-index-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-index-row .idx {
+  color: var(--gold-primary);
+}
+
+.section-index-row .idx-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-primary), var(--silver-mid));
+}
+
+.section-obsidian .section-index-row .idx-tag {
+  color: var(--silver-light);
+}
+
+/* ==========================================================================
+   Hero Section — Grand Creamy-White Editorial Stage + Obsidian Crest Card
+   ========================================================================== */
+
+.hero {
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 3vw, 2.5rem));
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(212, 180, 106, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 26%, rgba(190, 196, 206, 0.24) 0%, transparent 46%),
+    var(--cream-canvas);
+}
+
+.hero-frame {
+  position: relative;
+  border-radius: var(--radius-plate);
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  box-shadow: var(--shadow-cream-lg);
+  overflow: hidden;
+  padding: clamp(1.6rem, 3.6vw, 3rem) clamp(1.35rem, 3.6vw, 3.25rem);
+}
+
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--obsidian), var(--gold-primary), var(--silver-light), var(--gold-bright), var(--obsidian));
+}
+
+.hero-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(154, 161, 172, 0.28);
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.hero-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-origin .sep {
+  color: var(--gold-primary);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.16fr 0.84fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-kicker {
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 6.2vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+}
+
+.hero-title .accent-gold {
+  color: var(--gold-primary);
+}
+
+.hero-lead {
+  margin: 1.35rem 0 0;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.72;
+  color: var(--ink-body);
+  max-width: 560px;
+}
+
+.hero-taglines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0 1.9rem;
+}
+
+.sector-chip {
+  font-family: var(--font-montserrat);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+  background: var(--cream-canvas);
+  border: 1px solid var(--silver-light);
+  padding: 0.38rem 0.82rem;
+  border-radius: var(--radius-pill);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+/* Right obsidian crest showcase card — blends ASK.Logo.jpeg seamlessly */
+.hero-crest-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background: var(--pitch-black);
+  border: 1.5px solid rgba(212, 180, 106, 0.42);
+  padding: 1.5rem 1.4rem 1.35rem;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero-crest-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(231, 207, 142, 0.08), transparent 62%);
+}
+
+.hero-crest-media {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pitch-black);
+}
+
+.hero-crest-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-crest-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(205, 210, 218, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-crest-caption {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-crest-caption .lbl {
+  font-family: var(--font-montserrat);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver-mid);
+}
+
+.hero-crest-caption .val {
+  font-family: var(--font-montserrat);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-top: 0.2rem;
+}
+
+.hero-metrics-bar {
+  margin-top: clamp(2rem, 4vw, 2.85rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(154, 161, 172, 0.28);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metric-num {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1;
+  color: var(--obsidian);
+  letter-spacing: 0.02em;
+}
+
+.metric-label {
+  font-family: var(--font-montserrat);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ==========================================================================
+   Page Hero Banner (Sub-pages: ventures, leadership, contact)
+   ========================================================================== */
+
+.page-hero {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 5vw, 4rem));
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+  background:
+    radial-gradient(circle at 82% 20%, rgba(212, 180, 106, 0.16) 0%, transparent 44%),
+    var(--cream-canvas);
+  border-bottom: 1px solid rgba(154, 161, 172, 0.28);
+}
+
+.page-hero-card {
+  border-radius: var(--radius-plate);
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  box-shadow: var(--shadow-cream-md);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--obsidian), var(--gold-primary), var(--silver-light), var(--gold-bright), var(--obsidian));
+}
+
+.page-hero-title {
+  margin: 1rem 0 0.85rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5.8vw, 4.6rem);
+  line-height: 1;
+  color: var(--obsidian);
+  text-transform: uppercase;
+}
+
+.page-hero-title span {
+  color: var(--gold-primary);
+}
+
+.page-hero-sub {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Manifesto, Vision & Mission Containers (Arbora Style)
+   ========================================================================== */
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.editorial-card {
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  border-radius: var(--radius-card);
+  padding: clamp(1.6rem, 3vw, 2.3rem);
+  box-shadow: var(--shadow-cream-sm);
+  transition: transform 260ms var(--ease-editorial),
+              border-color 260ms ease,
+              box-shadow 260ms ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-cream-md);
+}
+
+.editorial-card h3 {
+  margin: 0.7rem 0 0.65rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.editorial-card p {
+  margin: 0;
+  color: var(--ink-body);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}
+
+/* Signature Obsidian Matcher Banner (Opposite of Arbora's green banner) */
+.matcher-banner {
+  background: var(--obsidian);
+  color: var(--ink-light);
+  border: 1.5px solid rgba(212, 180, 106, 0.42);
+  border-radius: var(--radius-card);
+  padding: clamp(1.85rem, 3.5vw, 2.6rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block: 2rem;
+  box-shadow: var(--shadow-dark-lg);
+}
+
+.matcher-banner h3 {
+  margin: 0.65rem 0 0.35rem;
+  font-family: var(--font-montserrat);
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  color: var(--pure-white);
+}
+
+.matcher-banner p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-light-muted);
+  max-width: 580px;
+}
+
+/* Manifesto Pull-Quote Card (Arbora's glass-card-light equivalent) */
+.manifesto-quote-card {
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  border-radius: var(--radius-plate);
+  padding: clamp(2.1rem, 4.5vw, 3.4rem);
+  text-align: center;
+  box-shadow: var(--shadow-cream-md);
+  position: relative;
+}
+
+.manifesto-quote-card blockquote {
+  margin: 0 auto 1.2rem;
+  max-width: 860px;
+  font-family: var(--font-montserrat);
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--obsidian);
+}
+
+.manifesto-quote-card .quote-attr {
+  font-family: var(--font-montserrat);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* ==========================================================================
+   Arbora-Style Carousels (Horizontal Controls + Touch Snap + Dots)
+   ========================================================================== */
+
+.carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.carousel-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.carousel-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(205, 210, 218, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 100ms ease-out, border-color 140ms ease;
+}
+
+.carousel-btn:hover {
+  background: var(--gold-bright);
+  color: var(--obsidian);
+  border-color: var(--gold-bright);
+}
+
+.carousel-btn:active {
+  transform: scale(0.94);
+}
+
+.carousel-btn-light {
+  border-color: var(--silver-light);
+  background: var(--pure-white);
+  color: var(--obsidian);
+}
+
+.carousel-btn-light:hover {
+  background: var(--obsidian);
+  color: var(--gold-bright);
+  border-color: var(--obsidian);
+}
+
+.carousel-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.carousel-track.scroll-desktop {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 1.35rem;
+  padding-bottom: 0.75rem;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-track.scroll-desktop::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track.scroll-desktop > * {
+  flex: 0 0 calc((100% - 2.7rem) / 3);
+  scroll-snap-align: start;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+}
+
+.carousel-dot {
+  height: 8px;
+  width: 8px;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(154, 161, 172, 0.36);
+  cursor: pointer;
+  transition: width 260ms var(--ease-editorial), background-color 260ms ease;
+}
+
+.section-obsidian .carousel-dot {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.carousel-dot.is-active {
+  width: 28px;
+  background: var(--gold-primary);
+}
+
+.section-obsidian .carousel-dot.is-active {
+  background: var(--gold-bright);
+}
+
+/* ==========================================================================
+   Division Cards (Obsidian Section)
+   ========================================================================== */
+
+.division-card {
+  background: var(--obsidian-card);
+  border: 1px solid rgba(205, 210, 218, 0.16);
+  border-radius: var(--radius-card);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 310px;
+  transition: transform 260ms var(--ease-editorial),
+              border-color 260ms ease,
+              background-color 260ms ease;
+}
+
+.division-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-bright);
+  background: var(--obsidian-soft);
+}
+
+.division-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.division-num {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+.division-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(231, 207, 142, 0.08);
+  border: 1px solid rgba(231, 207, 142, 0.25);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.division-card h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--pure-white);
+  line-height: 1.28;
+}
+
+.division-card p {
+  margin: 0 0 1.25rem;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--ink-light-muted);
+}
+
+.division-inner-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(205, 210, 218, 0.14);
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.76rem;
+  color: var(--ink-light-body);
+}
+
+.division-inner-box strong {
+  display: block;
+  font-family: var(--font-montserrat);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.22rem;
+}
+
+/* ==========================================================================
+   Sub-Brand / Working Project Cards (Creamy Section — Arbora Style)
+   ========================================================================== */
+
+.ventures-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+
+.venture-card {
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-cream-sm);
+  transition: transform 280ms var(--ease-editorial),
+              border-color 280ms ease,
+              box-shadow 280ms ease;
+}
+
+.venture-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-cream-md);
+}
+
+.venture-visual {
+  position: relative;
+  height: 168px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(231, 207, 142, 0.2), transparent 55%),
+    linear-gradient(135deg, #0D0D10 0%, #1C1C22 100%);
+  color: var(--cream-canvas);
+}
+
+.venture-visual.visual-silver {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(184, 145, 62, 0.18), transparent 58%),
+    linear-gradient(135deg, #1E2025 0%, #373B44 100%);
+}
+
+.venture-visual.visual-cream {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(184, 145, 62, 0.2), transparent 55%),
+    linear-gradient(135deg, #F4EFE3 0%, #E7DFCE 100%);
+  color: var(--obsidian);
+  border-bottom: 1px solid var(--silver-light);
+}
+
+.venture-visual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.venture-monogram {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.venture-visual.visual-cream .venture-monogram {
+  color: var(--obsidian);
+}
+
+.venture-visual-domain {
+  font-family: var(--font-montserrat);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.venture-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+.venture-body h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--obsidian);
+}
+
+.venture-role {
+  font-family: var(--font-montserrat);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.7rem;
+  display: block;
+}
+
+.venture-body p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.66;
+  color: var(--ink-body);
+}
+
+/* Arbora's signature inner white philosophy box */
+.info-box {
+  background: var(--cream-canvas);
+  border: 1px solid rgba(154, 161, 172, 0.34);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-body);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.info-box .info-line strong {
+  color: var(--obsidian);
+}
+
+.venture-foot {
+  padding-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--obsidian);
+  transition: color 200ms ease, gap 200ms ease;
+}
+
+.link-arrow:hover {
+  color: var(--gold-deep);
+  gap: 0.65rem;
+}
+
+/* Filter tabs on ventures.html */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-tab {
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 0.58rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--silver-light);
+  background: var(--pure-white);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 100ms ease-out;
+}
+
+.filter-tab:hover {
+  border-color: var(--gold-primary);
+  color: var(--obsidian);
+}
+
+.filter-tab.is-active {
+  background: var(--obsidian);
+  color: var(--gold-bright);
+  border-color: var(--obsidian);
+}
+
+/* ==========================================================================
+   CEO & Founder Spotlight (Arbora team-card-subtle DNA)
+   ========================================================================== */
+
+.ceo-spotlight-card {
+  background: var(--cream-canvas);
+  border: 1px solid var(--silver-light);
+  border-radius: var(--radius-plate);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-cream-lg);
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.ceo-portrait-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+  background: var(--cream-linen);
+  border: 1px solid var(--silver-light);
+}
+
+.ceo-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ceo-portrait-wrap .badge-overlay {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.ceo-content h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  line-height: 1.02;
+  color: var(--obsidian);
+}
+
+.ceo-role-line {
+  font-family: var(--font-montserrat);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 1.15rem;
+}
+
+.ceo-bio {
+  margin: 0 0 1.35rem;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-body);
+}
+
+.ceo-philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.45rem;
+}
+
+.philosophy-box {
+  background: var(--pure-white);
+  border: 1px solid rgba(154, 161, 172, 0.34);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+}
+
+.philosophy-box .pb-label {
+  display: block;
+  font-family: var(--font-montserrat);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.3rem;
+}
+
+.philosophy-box .pb-val {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  line-height: 1.45;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.lang-chip {
+  font-family: var(--font-montserrat);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--pure-white);
+  color: var(--ink-dark);
+  border: 1px solid var(--silver-light);
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Leadership Page Deep Profile Blocks
+   ========================================================================== */
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.resume-card {
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  border-radius: var(--radius-card);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  box-shadow: var(--shadow-cream-sm);
+}
+
+.resume-card h3 {
+  margin: 0.55rem 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  color: var(--obsidian);
+}
+
+.timeline-item {
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--gold-primary);
+  margin-bottom: 1.35rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-meta {
+  font-family: var(--font-montserrat);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.timeline-title {
+  margin: 0.25rem 0 0.2rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--obsidian);
+}
+
+.timeline-sub {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.87rem;
+  color: var(--ink-body);
+  line-height: 1.65;
+}
+
+.timeline-list li {
+  margin-bottom: 0.3rem;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-pill {
+  font-family: var(--font-montserrat);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--obsidian);
+  background: var(--cream-canvas);
+  border: 1px solid var(--silver-light);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Network & Partner Organizations (Obsidian Band)
+   ========================================================================== */
+
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.network-card {
+  background: var(--obsidian-card);
+  border: 1px solid rgba(205, 210, 218, 0.18);
+  border-radius: var(--radius-card);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 240ms var(--ease-editorial), border-color 240ms ease;
+}
+
+.network-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-bright);
+}
+
+.network-card .net-tag {
+  font-family: var(--font-montserrat);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.network-card h3 {
+  margin: 0.4rem 0 0.35rem;
+  font-family: var(--font-montserrat);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--pure-white);
+}
+
+.network-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+}
+
+.network-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   Contact Card & Form
+   ========================================================================== */
+
+.contact-shell {
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  border-radius: var(--radius-plate);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-cream-lg);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--obsidian), var(--gold-primary), var(--silver-light), var(--gold-bright));
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.contact-detail-box {
+  background: var(--cream-canvas);
+  border: 1px solid rgba(154, 161, 172, 0.32);
+  border-radius: 16px;
+  padding: 0.95rem 1.15rem;
+}
+
+.contact-detail-box .lbl {
+  display: block;
+  font-family: var(--font-montserrat);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.25rem;
+}
+
+.contact-detail-box .val,
+.contact-detail-box a {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--obsidian);
+}
+
+.contact-detail-box a:hover {
+  color: var(--gold-deep);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.field label {
+  font-family: var(--font-montserrat);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: var(--cream-canvas);
+  color: var(--ink-dark);
+  border: 1px solid var(--silver-light);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold-primary);
+  background: var(--pure-white);
+  box-shadow: 0 0 0 3px rgba(184, 145, 62, 0.14);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 118px;
+}
+
+.hp-field {
+  display: none !important;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.form-feedback {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #155337;
+  font-weight: 500;
+}
+
+.form-feedback.is-error {
+  color: #9e2a2b;
+}
+
+.form-feedback a {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Sector Matcher Modal (Arbora Quiz Equivalent)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(11, 11, 13, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--cream-canvas);
+  color: var(--ink-dark);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-plate);
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--silver-light);
+  background: var(--pure-white);
+  color: var(--obsidian);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--obsidian);
+  color: var(--gold-bright);
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  background: var(--pure-white);
+  border: 1px solid var(--silver-light);
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 0.65rem;
+  cursor: pointer;
+  font-family: var(--font-montserrat);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--obsidian);
+  transition: border-color 140ms ease, transform 100ms ease-out, background-color 140ms ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--gold-primary);
+  background: #FFFDF8;
+  transform: translateY(-2px);
+}
+
+.quiz-result-box {
+  background: var(--pure-white);
+  border: 1px solid var(--gold-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  margin: 1rem 0 1.25rem;
+}
+
+/* ==========================================================================
+   Site Footer (Obsidian Black & Gold Crest)
+   ========================================================================== */
+
+.site-footer {
+  background: var(--pitch-black);
+  color: var(--ink-light);
+  padding-top: clamp(3.5rem, 6vw, 5rem);
+  padding-bottom: 2.25rem;
+  border-top: 1px solid rgba(231, 207, 142, 0.22);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(205, 210, 218, 0.14);
+}
+
+.footer-logo-wrap {
+  width: 168px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(231, 207, 142, 0.2);
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.68;
+  color: var(--ink-light-muted);
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  margin: 0 0 1rem;
+  font-family: var(--font-montserrat);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.footer-col a,
+.footer-col span {
+  font-size: 0.84rem;
+  color: var(--ink-light-body);
+  transition: color 200ms ease;
+}
+
+.footer-col a:hover {
+  color: var(--gold-bright);
+}
+
+.footer-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 1.75rem;
+}
+
+.meta-cell {
+  background: var(--obsidian-card);
+  border: 1px solid rgba(205, 210, 218, 0.14);
+  border-radius: 16px;
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.meta-cell .label {
+  font-family: var(--font-montserrat);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver-mid);
+}
+
+.meta-cell .value {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cream-canvas);
+}
+
+.meta-cell .value.gold {
+  color: var(--gold-bright);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(205, 210, 218, 0.12);
+  font-family: var(--font-montserrat);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-light-muted);
+}
+
+.footer-carousel-dots {
+  display: none;
+}
+
+/* ==========================================================================
+   Scroll Reveals
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 650ms var(--ease-editorial),
+              transform 650ms var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal[data-delay="1"] { transition-delay: 80ms; }
+.reveal[data-delay="2"] { transition-delay: 160ms; }
+.reveal[data-delay="3"] { transition-delay: 240ms; }
+.reveal[data-delay="4"] { transition-delay: 320ms; }
+
+/* ==========================================================================
+   Responsive Design (Arbora Mobile Touch Carousels)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .site-nav,
+  .header-cta-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .ceo-spotlight-card,
+  .contact-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-metrics-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ventures-grid,
+  .network-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .carousel-track.scroll-desktop > * {
+    flex: 0 0 calc((100% - 1.35rem) / 2);
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .resume-grid,
+  .ceo-philosophy-grid,
+  .form-row,
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .matcher-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .matcher-banner .btn {
+    width: 100%;
+  }
+
+  /* Arbora-style mobile touch horizontal snap carousels (all multi-card grids) */
+  .carousel-track.scroll-desktop,
+  .mobile-snap-track,
+  .manifesto-grid,
+  .ventures-grid,
+  .network-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 0.65rem;
+    scroll-padding-inline: var(--gutter);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .carousel-track.scroll-desktop::-webkit-scrollbar,
+  .mobile-snap-track::-webkit-scrollbar,
+  .manifesto-grid::-webkit-scrollbar,
+  .ventures-grid::-webkit-scrollbar,
+  .network-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-track.scroll-desktop > *,
+  .mobile-snap-track > *,
+  .manifesto-grid > *,
+  .ventures-grid > *,
+  .network-grid > * {
+    flex: 0 0 82vw !important;
+    max-width: 330px;
+    scroll-snap-align: center;
+  }
+
+  .footer-meta-strip {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 0.55rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .footer-meta-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .footer-meta-strip .meta-cell {
+    flex: 0 0 78vw;
+    max-width: 280px;
+    scroll-snap-align: center;
+  }
+
+  .footer-carousel-dots {
+    display: flex;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
