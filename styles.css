@@ -1505,22 +1505,28 @@ footer {
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 3 / 4;
   background: var(--cream-linen);
   border: 1px solid var(--silver-light);
+  width: 100%;
+  max-width: 100%;
 }
 
 .ceo-portrait-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center top;
+  display: block;
 }
 
 .ceo-portrait-wrap .badge-overlay {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: auto;
+  right: auto;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
 }
 
 .ceo-content h3 {
@@ -2254,6 +2260,9 @@ footer {
   .modal-card {
     border-radius: 22px;
     padding: 1.25rem 1.05rem;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .hero-topbar {
@@ -2439,7 +2448,12 @@ footer {
 
   .ceo-portrait-wrap {
     border-radius: 18px;
-    aspect-ratio: 4 / 4.2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .ceo-portrait-wrap .badge-overlay {
+    bottom: 12px;
+    left: 12px;
   }
 
   .ceo-content h3 {
